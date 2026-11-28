@@ -1,6 +1,6 @@
 import logging
 from functools import wraps
-from typing import Any, Callable, ParamSpec, TypeVar
+from typing import Callable, ParamSpec, TypeVar
 
 P = ParamSpec("P")
 R = TypeVar("R")
@@ -10,9 +10,7 @@ def log(
     filename: str | None = None,
 ) -> Callable[[Callable[P, R]], Callable[P, R]]:
     """Логировать результат выполнения функции или возникшую ошибку."""
-    logger = logging.getLogger(
-        f"log_decorator_{filename or 'console'}"
-    )
+    logger = logging.getLogger(f"log_decorator_{filename or 'console'}")
     logger.setLevel(logging.INFO)
     logger.propagate = False
 
@@ -30,6 +28,7 @@ def log(
 
     def decorator(func: Callable[P, R]) -> Callable[P, R]:
         """Обернуть функцию логированием."""
+
         @wraps(func)
         def wrapper(*args: P.args, **kwargs: P.kwargs) -> R:
             """Записать результат или ошибку вызова функции."""
