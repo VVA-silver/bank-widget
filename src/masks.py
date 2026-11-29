@@ -1,4 +1,53 @@
 import logging
+from typing import Any
+
+# Импортируем наш конфигуратор
+from src.logger_config import setup_logger
+
+# Создаем и настраиваем логгер для модуля masks
+logger = setup_logger(__name__, "logs/masks.log")
+
+
+# === ВАШИ СУЩЕСТВУЮЩИЕ ФУНКЦИИ ===
+# (Убедитесь, что у вас нет дубликатов функций, как было на прошлом скриншоте)
+
+
+def get_mask_card_number(card_number: str) -> str:
+    """Возвращает маску номера карты."""
+    # Логируем начало работы (успешный сценарий)
+    logger.info(f"Запрос на маскировку карты: {card_number}")
+
+    card_number_str = str(card_number)
+    if not card_number_str or len(card_number_str) < 16:
+        # Логируем ошибку с уровнем ERROR
+        logger.error(f"Некорректный номер карты: {card_number}")
+        raise ValueError("Номер карты должен содержать не менее 16 цифр")
+
+    masked = f"{card_number_str[:4]} {card_number_str[4:6]}** **** {card_number_str[-4:]}"
+
+    # Логируем успешное завершение
+    logger.info(f"Карта успешно замаскирована: {masked}")
+    return masked
+
+
+def get_mask_account(account_number: str) -> str:
+    """Возвращает маску номера счета."""
+    logger.info(f"Запрос на маскировку счета: {account_number}")
+
+    account_number_str = str(account_number)
+    if not account_number_str or len(account_number_str) < 4:
+        # Логируем ошибку с уровнем ERROR
+        logger.error(f"Некорректный номер счета: {account_number}")
+        raise ValueError("Номер счета должен содержать не менее 4 цифр")
+
+    masked = f"**{account_number_str[-4:]}"
+
+    # Логируем успешное завершение
+    logger.info(f"Счет успешно замаскирован: {masked}")
+    return masked
+
+
+import logging
 import os
 
 # --- НАСТРОЙКА ЛОГГЕРА ДЛЯ МОДУЛЯ MASKS ---

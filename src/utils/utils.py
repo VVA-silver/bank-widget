@@ -1,4 +1,44 @@
 import json
+from pathlib import Path
+from typing import Any
+
+from src.logger_config import setup_logger
+
+# Создаем и настраиваем логгер для модуля utils
+logger = setup_logger(__name__, "logs/utils.log")
+
+
+def load_transactions(file_path: str | Path) -> list[dict[str, Any]]:
+    """Читает JSON-файл и возвращает список транзакций."""
+    logger.info(f"Попытка чтения файла: {file_path}")
+
+    try:
+        with open(file_path, encoding="utf-8") as f:
+            data = json.load(f)
+    except FileNotFoundError:
+        # Ошибка 1: Файл не найден
+        logger.error(f"Файл не найден: {file_path}")
+        return []
+    except json.JSONDecodeError:
+        # Ошибка 2: Невалидный JSON или пустой файл
+        logger.error(f"Ошибка декодирования JSON в файле: {file_path}")
+        return []
+    except OSError as e:
+        # Ошибка 3: Проблемы с доступом
+        logger.error(f"Ошибка доступа к файлу {file_path}: {e}")
+        return []
+
+    if not isinstance(data, list):
+        # Ошибка 4: Данные не являются списком
+        logger.error(f"Данные в файле {file_path} не являются списком")
+        return []
+
+    # Успешное завершение
+    logger.info(f"Успешно прочитано {len(data)} транзакций из {file_path}")
+    return data
+
+
+import json
 import logging
 import os
 from pathlib import Path
