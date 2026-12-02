@@ -179,8 +179,75 @@ get_date("2024-03-11T02:26:18.671407")
 **Пример:**
 
 ```python
-from src.processing.processing import filter_by_state
+ 
 
+<<<<<<< HEAD
+В проект добавлены генераторы для работы с банковскими транзакциями и номерами карт.
+
+filter_by_currency
+
+Функция фильтрует транзакции по коду валюты.
+
+filter_by_currency(transactions, currency)
+
+Параметры:
+• transactions — список словарей с информацией о транзакциях;
+• currency — код валюты, например USD или EUR.
+
+Функция возвращает итератор, содержащий только транзакции с указанной валютой.
+Пример:
+transactions = [
+    {
+        "id": 1,
+        "operationAmount": {
+            "currency": {
+                "code": "USD"
+            }
+        }
+    }
+]
+
+result = filter_by_currency(transactions, "USD")
+transaction_descriptions
+Генератор последовательно возвращает описания транзакций.
+transaction_descriptions(transactions)
+Параметр:
+• transactions — список словарей с информацией о транзакциях.
+Пример:
+descriptions = transaction_descriptions(transactions)
+
+for description in descriptions:
+    print(description)
+card_number_generator
+Генератор создает номера банковских карт в формате:
+XXXX XXXX XXXX XXXX
+card_number_generator(start, stop)
+Параметры:
+• start — начальное значение диапазона;
+• stop — конечное значение диапазона.
+Пример:
+for card_number in card_number_generator(1, 5):
+    print(card_number)
+Результат:
+0000 0000 0000 0001
+0000 0000 0000 0002
+0000 0000 0000 0003
+0000 0000 0000 0004
+0000 0000 0000 0005
+Тестирование
+Для тестирования генераторов используется pytest.
+В тестах применяются:
+• фикстуры pytest.fixture;
+• параметризация pytest.mark.parametrize;
+• проверки пустых списков;
+• проверки отсутствующих данных;
+• проверки формата номеров карт;
+• проверки поведения генераторов и StopIteration.
+Запуск тестов:
+pytest
+Проверка кода с помощью Flake8:
+flake8 src tests
+=======
 operations = [
     {'id': 41428829, 'state': 'EXECUTED', 'date': '2019-07-03T18:35:29.512364'},
     {'id': 939719570, 'state': 'EXECUTED', 'date': '2018-06-30T02:08:58.425572'},
@@ -216,3 +283,29 @@ sort_by_date(operations)
 sort_by_date(operations, reverse=False)
 # [{'id': 939719570, 'date': '2018-06-30...'}, ...]
 ```
+
+Декоратор log
+
+В проект добавлен декоратор log, который записывает информацию о выполнении функций.
+
+Пример логирования в консоль:
+
+from decorators import log
+
+
+@log()
+def add(x: int, y: int) -> int:
+    return x + y
+
+
+print(add(1, 2))
+
+
+Пример логирования в файл:
+
+@log(filename="mylog.txt")
+def add(x: int, y: int) -> int:
+    return x + y
+
+При успешном выполнении записывается имя функции и статус ok. При возникновении исключения записываются тип ошибки и переданные аргументы, после чего исключение передаётся вызывающему коду.
+>>>>>>> feature/log-decorator
