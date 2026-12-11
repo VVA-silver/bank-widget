@@ -1,0 +1,2 @@
+2026-12-11 21:49:04,974 - src.file_readers - INFO - Попытка чтения CSV файла: C:\Users\vladlena.vva\PycharmProjects\bank-widget\data\transactions.csv
+2026-12-11 21:49:05,006 - src.file_readers - INFO - Успешно прочитано 1000 транзакций из CSV
