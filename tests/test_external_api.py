@@ -1,7 +1,5 @@
 from unittest.mock import Mock, patch
 
-import pytest
-
 from src.utils.external_api import convert_to_rub
 
 

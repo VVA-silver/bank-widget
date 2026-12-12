@@ -1,4 +1,3 @@
-import logging
 import os
 
 import pandas as pd
@@ -27,13 +26,13 @@ def load_transactions_from_csv(file_path: str) -> list[dict]:
 
     try:
         # В российских выгрузках часто используется разделитель ';'
-        df = pd.read_csv(file_path, sep=';')
+        df = pd.read_csv(file_path, sep=";")
 
         # Преобразуем NaN в None для корректной работы со словарями
         df = df.where(pd.notnull(df), None)
 
         # Преобразуем DataFrame в список словарей
-        transactions = df.to_dict(orient='records')
+        transactions = df.to_dict(orient="records")
 
         logger.info(f"Успешно прочитано {len(transactions)} транзакций из CSV")
         return transactions

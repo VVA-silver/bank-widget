@@ -1,4 +1,3 @@
-import os
 from unittest.mock import patch
 
 import pandas as pd
@@ -8,8 +7,8 @@ from src.file_readers import (
     load_transactions_from_excel,
 )
 
-
 # --- ТЕСТЫ ДЛЯ CSV ---
+
 
 @patch("src.file_readers.pd.read_csv")
 @patch("src.file_readers.os.path.exists")
@@ -26,7 +25,7 @@ def test_load_transactions_from_csv_success(mock_exists, mock_read_csv):
 
     assert len(result) == 2
     assert result[0]["id"] == 1
-    mock_read_csv.assert_called_once_with("fake_path.csv", sep=';')
+    mock_read_csv.assert_called_once_with("fake_path.csv", sep=";")
 
 
 @patch("src.file_readers.os.path.exists")
@@ -51,6 +50,7 @@ def test_load_transactions_from_csv_error(mock_exists, mock_read_csv):
 
 
 # --- ТЕСТЫ ДЛЯ EXCEL ---
+
 
 @patch("src.file_readers.pd.read_excel")
 @patch("src.file_readers.os.path.exists")

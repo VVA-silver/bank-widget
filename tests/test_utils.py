@@ -20,6 +20,6 @@ def test_load_transactions_not_a_list(mock_file):
     assert load_transactions("data/operations.json") == []
 
 
-@patch("builtins.open", new_callable=mock_open, read_data='')
+@patch("builtins.open", new_callable=mock_open, read_data="")
 def test_load_transactions_empty_file(mock_file):
     assert load_transactions("data/operations.json") == []
