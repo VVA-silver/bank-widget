@@ -1,7 +1,5 @@
 import pytest
-
 from src.masks import get_mask_account, get_mask_card_number
-
 
 class TestGetMaskCardNumber:
     def test_standard_16_digit_card(self, valid_card_number: str) -> None:
@@ -92,6 +90,6 @@ class TestGetMaskAccount:
         assert get_mask_account(account_number) == expected
 
     def test_short_account_number(self) -> None:
-        """Короткий номер счёта — возвращает ** + все цифры."""
-        result = get_mask_account("12")
-        assert result == "**12"
+        """Короткий номер счёта — выбрасывает ValueError."""
+        with pytest.raises(ValueError):
+            get_mask_account("12")

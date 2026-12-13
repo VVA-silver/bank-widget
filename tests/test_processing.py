@@ -128,3 +128,28 @@ class TestSortByDate:
         # Операция без даты (пустая строка) окажется в конце при reverse=True
         assert result[0]["id"] == 2
         assert result[1]["id"] == 1
+
+from src.processing.processing import process_bank_search, process_bank_operations
+
+def test_process_bank_search():
+    data = [
+        {"description": "Перевод организации"},
+        {"description": "Открытие вклада"},
+        {"description": "Перевод с карты на карту"},
+    ]
+    result = process_bank_search(data, "перевод")
+    assert len(result) == 2
+    assert len(process_bank_search(data, "")) == 3
+
+def test_process_bank_operations():
+    data = [
+        {"description": "Перевод организации"},
+        {"description": "Открытие вклада"},
+        {"description": "Перевод организации"},
+    ]
+    categories = ["Перевод организации", "Открытие вклада", "Перевод с карты"]
+    result = process_bank_operations(data, categories)
+    assert result["Перевод организации"] == 2
+    assert result["Открытие вклада"] == 1
+    assert result["Перевод с карты"] == 0
+
