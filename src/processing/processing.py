@@ -3,15 +3,18 @@ from collections import Counter
 from typing import List
 
 
-def filter_by_state(data: List[dict], state: str = "EXECUTED") -> List[dict]:
+def filter_by_state(data: list[dict], state: str = "EXECUTED") -> list[dict]:
     """
     Фильтрует список словарей по значению ключа 'state'.
-
-    :param data: список словарей с банковскими операциями
-    :param state: значение статуса для фильтрации (по умолчанию 'EXECUTED')
-    :return: отфильтрованный список словарей
+    Безопасно работает с None и нестроковыми значениями (CSV/Excel).
     """
-    return [item for item in data if item.get("state") == state]
+    result = []
+    for item in data:
+        raw_state = item.get("state", "")
+        state_str = str(raw_state).strip().upper()
+        if state_str == str(state).strip().upper():
+            result.append(item)
+    return result
 
 
 def sort_by_date(data: List[dict], reverse: bool = True) -> List[dict]:
@@ -49,11 +52,7 @@ def process_bank_operations(data: list[dict], categories: list) -> dict:
     """
     Подсчитывает количество операций по заданным категориям (из поля description).
     """
-    descriptions = [
-        item.get("description")
-        for item in data
-        if item.get("description") in categories
-    ]
+    descriptions = [item.get("description") for item in data if item.get("description") in categories]
 
     counter = Counter(descriptions)
     result = {category: counter.get(category, 0) for category in categories}

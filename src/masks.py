@@ -12,10 +12,7 @@ def get_mask_card_number(card_number: str) -> str:
         logger.error(f"Некорректный номер карты: {card_number}")
         raise ValueError("Номер карты должен содержать не менее 16 цифр")
 
-    masked = (
-        f"{card_number_str[:4]} {card_number_str[4:6]}** "
-        f"**** {card_number_str[-4:]}"
-    )
+    masked = f"{card_number_str[:4]} {card_number_str[4:6]}** " f"**** {card_number_str[-4:]}"
     logger.info(f"Карта успешно замаскирована: {masked}")
     return masked
 

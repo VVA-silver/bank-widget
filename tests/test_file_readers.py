@@ -8,8 +8,8 @@ from src.file_readers import (
     load_transactions_from_excel,
 )
 
-
 # --- ТЕСТЫ ДЛЯ CSV ---
+
 
 @patch("src.file_readers.pd.read_csv")
 @patch("src.file_readers.os.path.exists")
@@ -37,6 +37,7 @@ def test_load_transactions_from_csv_not_found(mock_exists):
 
 
 # --- ТЕСТЫ ДЛЯ EXCEL ---
+
 
 @patch("src.file_readers.pd.read_excel")
 @patch("src.file_readers.os.path.exists")

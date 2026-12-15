@@ -1,6 +1,7 @@
 import pytest
 from src.masks import get_mask_account, get_mask_card_number
 
+
 class TestGetMaskCardNumber:
     def test_standard_16_digit_card(self, valid_card_number: str) -> None:
         """Стандартная 16-значная карта маскируется правильно."""

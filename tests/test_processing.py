@@ -1,6 +1,7 @@
 import pytest
 
 from src.processing.processing import filter_by_state, sort_by_date
+from src.processing.processing import process_bank_search, process_bank_operations
 
 
 class TestFilterByState:
@@ -129,7 +130,6 @@ class TestSortByDate:
         assert result[0]["id"] == 2
         assert result[1]["id"] == 1
 
-from src.processing.processing import process_bank_search, process_bank_operations
 
 def test_process_bank_search():
     data = [
@@ -140,6 +140,7 @@ def test_process_bank_search():
     result = process_bank_search(data, "перевод")
     assert len(result) == 2
     assert len(process_bank_search(data, "")) == 3
+
 
 def test_process_bank_operations():
     data = [
@@ -152,4 +153,3 @@ def test_process_bank_operations():
     assert result["Перевод организации"] == 2
     assert result["Открытие вклада"] == 1
     assert result["Перевод с карты"] == 0
-

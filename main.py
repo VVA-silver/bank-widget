@@ -1,29 +1,6 @@
 from src.file_readers import load_transactions_from_csv, load_transactions_from_excel
-from src.processing import process_bank_search
 from src.utils.utils import load_transactions
-
-
-def filter_by_status(transactions: list[dict], status: str) -> list[dict]:
-    """Фильтрует транзакции по статусу (регистронезависимо)."""
-    return [t for t in transactions if t.get("state", "").upper() == status.upper()]
-
-
-def sort_by_date(transactions: list[dict], reverse: bool = False) -> list[dict]:
-    """Сортирует транзакции по дате."""
-    # В JSON дата обычно в формате "2019-08-08T14:19:11.000000"
-    # Сортируем по строке (ISO формат позволяет это делать)
-    return sorted(transactions, key=lambda x: x.get("date", ""), reverse=reverse)
-
-
-def filter_rub_only(transactions: list[dict]) -> list[dict]:
-    """Оставляет только рублевые транзакции."""
-    result = []
-    for t in transactions:
-        # В JSON валюта может лежать в operationAmount
-        currency = t.get("operationAmount", {}).get("currency", {}).get("code")
-        if currency == "RUB":
-            result.append(t)
-    return result
+from src.processing.processing import filter_by_state, sort_by_date, process_bank_search
 
 
 def print_transaction(t: dict) -> None:
@@ -92,7 +69,7 @@ def main():
         status = input("Пользователь: ").upper()
 
         if status in ["EXECUTED", "CANCELED", "PENDING"]:
-            transactions = filter_by_status(transactions, status)
+            transactions = filter_by_state(transactions, status)
             print(f'Операции отфильтрованы по статусу "{status}"')
             break
         else:
@@ -109,7 +86,9 @@ def main():
     # Фильтрация по рублям
     print("\nВыводить только рублевые транзакции? Да/Нет")
     if input("Пользователь: ").lower() == "да":
-        transactions = filter_rub_only(transactions)
+        transactions = [
+            t for t in transactions if t.get("operationAmount", {}).get("currency", {}).get("code") == "RUB"
+        ]
 
     # Поиск по слову в описании
     print("\nОтфильтровать список транзакций по определенному слову в описании? Да/Нет")
